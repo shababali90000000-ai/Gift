@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Farewell – Batch 1 | Computer Instructor Ki Taraf Se Tohfa ✨</title>
+    <style>
+        :root {
+            --bg-start: #1a1a2e;
+            --bg-mid: #16213e;
+            --bg-warm: #2d1b2e;
+            --gold: #d4a574;
+            --gold-bright: #f0c27a;
+            --rose: #e8a0bf;
+            --deep-rose: #c25a7c;
+            --cream: #fdf0d5;
+            --soft-white: #fef9f3;
+            --teal-accent: #5e8b7e;
+            --deep-blue: #1b2a49;
+            --warm-brown: #6b4226;
+            --card-bg: rgba(255, 248, 240, 0.08);
+            --text-primary: #f5e6d3;
+            --text-secondary: #e0c9a6;
+            --glow-gold: rgba(212, 165, 116, 0.5);
+            --glow-rose: rgba(232, 160, 191, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', 'Noto Nastaliq Urdu', serif;
+            min-height: 100vh;
+            background: var(--bg-start);
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d1117 40%, #0a0a14 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            transition: background 1.5s ease;
+        }
+
+        body.warm-bg {
+            background: radial-gradient(ellipse at center, #2d1b2e 0%, #1a1a2e 35%, #0d0d1a 100%);
+        }
+        body.golden-bg {
+            background: radial-gradient(ellipse at center, #3d2b1f 0%, #1f1a14 35%, #0d0d0d 100%);
+        }
+        body.rose-bg {
+            background: radial-gradient(ellipse at center, #3d1f2d 0%, #1a1520 35%, #0d0d14 100%);
+        }
+
+        /* Floating particles */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle burst */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: sparklePop 1.2s ease-out forwards;
+            font-size: 1.5rem;
+            z-index: 100;
+        }
+        @keyframes sparklePop {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            40% {
+                transform: scale(2.5) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.2) rotate(360deg);
+                opacity: 0;
+                top: -120px;
+            }
+        }
+
+        /* Main container */
+        .main-stage {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 30px 20px;
+            transition: all 0.8s ease;
+        }
+
+        /* Gift Box */
+        .gift-wrapper {
+            position: relative;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+        .gift-wrapper.opening {
+            animation: shakeBox 0.6s ease-in-out 3;
+        }
+        @keyframes shakeBox {
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                transform: rotate(-8deg) scale(1.05);
+            }
+            50% {
+                transform: rotate(8deg) scale(1.08);
+            }
+            75% {
+                transform: rotate(-5deg) scale(1.04);
+            }
+        }
+        .gift-wrapper.open-done {
+            animation: burstOpen 1s ease-out forwards;
+        }
+        @keyframes burstOpen {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.8);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+        .gift-box-svg {
+            width: 200px;
+            height: 200px;
+            filter: drop-shadow(0 0 40px var(--glow-gold));
+            transition: all 0.5s ease;
+        }
+        .gift-box-svg:hover {
+            filter: drop-shadow(0 0 70px var(--glow-gold));
+            transform: scale(1.06);
+        }
+        .gift-lid {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center bottom;
+        }
+        .gift-lid.lid-open {
+            transform: translateY(-65px) rotateX(-55deg) rotateZ(8deg);
+        }
+        .gift-ribbon-vertical {
+            transition: all 0.6s ease;
+        }
+        .gift-ribbon-vertical.ribbon-glow {
+            filter: drop-shadow(0 0 25px #ffd700);
+        }
+
+        /* Instruction text */
+        .instruction-text {
+            color: var(--cream);
+            font-size: 1.3rem;
+            margin-top: 28px;
+            text-align: center;
+            letter-spacing: 0.04em;
+            animation: pulseText 2s ease-in-out infinite;
+            text-shadow: 0 0 20px var(--glow-gold);
+            transition: all 0.6s ease;
+        }
+        @keyframes pulseText {
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+        .instruction-text.fade-out {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        /* Message card */
+        .message-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 220, 180, 0.2);
+            border-radius: 24px;
+            padding: 40px 32px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 80px var(--glow-rose);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(40px) scale(0.9);
+            position: relative;
+            overflow: hidden;
+        }
+        .message-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 220, 160, 0.06) 0%, transparent 60%);
+            animation: cardShimmer 5s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes cardShimmer {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .message-card h2 {
+            color: var(--gold-bright);
+            font-size: 2rem;
+            margin-bottom: 18px;
+            text-shadow: 0 0 30px var(--glow-gold);
+            letter-spacing: 0.03em;
+            line-height: 1.5;
+            position: relative;
+            z-index: 2;
+        }
+        .message-card p {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            line-height: 2rem;
+            letter-spacing: 0.03em;
+            text-shadow: 0 0 10px rgba(255, 220, 180, 0.3);
+            position: relative;
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+        .message-card .highlight {
+            color: #f7c873;
+            font-weight: bold;
+            text-shadow: 0 0 25px rgba(247, 200, 115, 0.7);
+        }
+        .message-card .rose-text {
+            color: #f0a5c0;
+            text-shadow: 0 0 20px rgba(240, 165, 192, 0.6);
+        }
+        .message-card .principal-name {
+            color: #ffd700;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 35px rgba(255, 215, 0, 0.8);
+            letter-spacing: 0.06em;
+            display: inline-block;
+            animation: glowPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% {
+                text-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+            }
+            50% {
+                text-shadow: 0 0 55px rgba(255, 215, 0, 1), 0 0 90px rgba(255, 200, 50, 0.7);
+            }
+        }
+        .divider-line {
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+            border-radius: 2px;
+            position: relative;
+            z-index: 2;
+        }
+        .divider-dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .divider-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--rose);
+            opacity: 0.7;
+            animation: dotPulse 1.5s ease-in-out infinite;
+        }
+        .divider-dots span:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        .divider-dots span:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(2);
+                opacity: 1;
+            }
+        }
+
+        /* Hearts floating */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: heartRise 4s ease-out forwards;
+            font-size: 2rem;
+        }
+        @keyframes heartRise {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            30% {
+                transform: translateY(-120px) scale(1.3) rotate(15deg);
+                opacity: 0.9;
+            }
+            70% {
+                transform: translateY(-280px) scale(0.8) rotate(-10deg);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-450px) scale(0.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Audio control */
+        .audio-hint {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 200;
+            background: rgba(30, 20, 20, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 200, 150, 0.3);
+            border-radius: 50px;
+            padding: 10px 18px;
+            color: #f5d5b0;
+            font-size: 0.85rem;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: subtlePulse 3s ease-in-out infinite;
+        }
+        @keyframes subtlePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(255, 180, 120, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 180, 120, 0.5);
+            }
+        }
+        .audio-hint:hover {
+            background: rgba(40, 25, 25, 0.9);
+            border-color: rgba(255, 200, 150, 0.7);
+            box-shadow: 0 0 40px rgba(255, 180, 120, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .gift-box-svg {
+                width: 150px;
+                height: 150px;
+            }
+            .message-card {
+                padding: 28px 18px;
+                border-radius: 18px;
+            }
+            .message-card h2 {
+                font-size: 1.4rem;
+            }
+            .message-card p {
+                font-size: 1.05rem;
+                line-height: 1.7rem;
+            }
+            .instruction-text {
+                font-size: 1rem;
+            }
+            .audio-hint {
+                bottom: 15px;
+                right: 10px;
+                font-size: 0.7rem;
+                padding: 8px 14px;
+            }
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <!-- Particles Layer -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Main Stage -->
+    <div class="main-stage" id="mainStage">
+        <!-- Gift Box -->
+        <div class="gift-wrapper" id="giftWrapper" title="✨ Tohfa Kholo... ✨">
+            <svg class="gift-box-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Glow behind box -->
+                <defs>
+                    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f0c27a" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#f0c27a" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff6b8a"/>
+                        <stop offset="50%" stop-color="#ff3d6f"/>
+                        <stop offset="100%" stop-color="#ff6b8a"/>
+                    </linearGradient>
+                    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#8B4513"/>
+                        <stop offset="100%" stop-color="#5C2E0A"/>
+                    </linearGradient>
+                    <filter id="softGlow">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Glow circle -->
+                <circle cx="100" cy="100" r="70" fill="url(#glowGrad)" opacity="0.7"/>
+
+                <!-- Box body -->
+                <rect x="40" y="85" width="120" height="95" rx="8" fill="url(#boxGrad)" stroke="#6B3410" stroke-width="2"/>
+                <!-- Box subtle pattern -->
+                <rect x="48" y="93" width="104" height="79" rx="4" fill="none" stroke="rgba(255,220,170,0.15)" stroke-width="1"/>
+
+                <!-- Lid group -->
+                <g class="gift-lid" id="giftLid" transform-origin="100 85">
+                    <rect x="33" y="58" width="134" height="35" rx="8" fill="#A0522D" stroke="#6B3410" stroke-width="2.5"/>
+                    <rect x="36" y="65" width="128" height="22" rx="5" fill="rgba(255,220,170,0.12)"/>
+                </g>
+
+                <!-- Vertical ribbon -->
+                <g class="gift-ribbon-vertical" id="ribbonVert">
+                    <rect x="94" y="40" width="12" height="142" rx="3" fill="url(#ribbonGrad)" filter="url(#softGlow)"/>
+                </g>
+
+                <!-- Horizontal ribbon on box -->
+                <rect x="40" y="126" width="120" height="14" rx="4" fill="url(#ribbonGrad)" filter="url(#softGlow)"/>
+
+                <!-- Bow on top -->
+                <g transform="translate(100, 52)">
+                    <ellipse cx="-18" cy="-6" rx="20" ry="12" fill="#ff3d6f" transform="rotate(-20)" filter="url(#softGlow)"/>
+                    <ellipse cx="18" cy="-6" rx="20" ry="12" fill="#ff3d6f" transform="rotate(20)" filter="url(#softGlow)"/>
+                    <ellipse cx="-8" cy="-14" rx="14" ry="10" fill="#ff5c85" transform="rotate(-35)"/>
+                    <ellipse cx="8" cy="-14" rx="14" ry="10" fill="#ff5c85" transform="rotate(35)"/>
+                    <circle cx="0" cy="-8" r="7" fill="#ffd700" filter="url(#softGlow)"/>
+                    <circle cx="0" cy="-8" r="3.5" fill="#fff8dc"/>
+                </g>
+
+                <!-- Sparkle dots on box -->
+                <circle cx="60" cy="110" r="2" fill="#fff8dc" opacity="0.7"/>
+                <circle cx="140" cy="140" r="1.8" fill="#fff8dc" opacity="0.6"/>
+                <circle cx="75" cy="155" r="1.5" fill="#fff8dc" opacity="0.5"/>
+                <circle cx="130" cy="105" r="2.2" fill="#fff8dc" opacity="0.7"/>
+            </svg>
+        </div>
+
+        <!-- Instruction -->
+        <p class="instruction-text" id="instructionText">💝 Tohfe par click karein... 💝</p>
+
+        <!-- Message Card (hidden initially) -->
+        <div class="message-card" id="messageCard">
+            <h2 id="msgTitle"></h2>
+            <div class="divider-line"></div>
+            <p id="msgBody"></p>
+            <div class="divider-dots" id="msgDots">
+                <span></span><span></span><span></span>
+            </div>
+            <p id="msgFooter" style="font-size:0.9rem; color:#c9a87c; margin-top:10px;"></p>
+        </div>
+    </div>
+
+    <!-- Audio Hint -->
+    <div class="audio-hint" id="audioHint" title="🎵 Background Music">
+        🎵 <span id="audioStatus">Music</span>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <!-- ⚠️ YAHAN APNE SONG KA MP3 LINK LAGA DEIN ⚠️ -->
+    <audio id="bgMusic" loop preload="auto">
+        <!--
+        ============================================
+        APNA MP3 LINK YAHAN LAGAYEN:
+        Example: src="https://example.com/your-song.mp3"
+        ============================================
+        -->
+        <source id="mp3Source" src="" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <script>
+        (function() {
+            // ============ CONFIGURATION ============
+            // ⚠️ YAHAN APNE SONG KA MP3 LINK DALEN ⚠️
+            const MP3_LINK = ""; // <--- APNA MP3 URL YAHAN PASTE KAREIN
+            // =====================================
+
+            const body = document.getElementById('mainBody');
+            const giftWrapper = document.getElementById('giftWrapper');
+            const giftLid = document.getElementById('giftLid');
+            const ribbonVert = document.getElementById('ribbonVert');
+            const instructionText = document.getElementById('instructionText');
+            const messageCard = document.getElementById('messageCard');
+            const msgTitle = document.getElementById('msgTitle');
+            const msgBody = document.getElementById('msgBody');
+            const msgDots = document.getElementById('msgDots');
+            const msgFooter = document.getElementById('msgFooter');
+            const particlesContainer = document.getElementById('particlesContainer');
+            const mainStage = document.getElementById('mainStage');
+            const bgMusic = document.getElementById('bgMusic');
+            const mp3Source = document.getElementById('mp3Source');
+            const audioHint = document.getElementById('audioHint');
+            const audioStatus = document.getElementById('audioStatus');
+
+            let clickStage = 0; // 0=initial, 1=lid open, 2+=messages
+            let messageIndex = 0;
+            let musicStarted = false;
+            let particlesActive = false;
+
+            // Set MP3 source if provided
+            if (MP3_LINK && MP3_LINK.trim() !== '') {
+                mp3Source.src = MP3_LINK.trim();
+                bgMusic.load();
+            }
+
+            // ============ ALL EMOTIONAL MESSAGES (Roman Urdu) ============
+            const messages = [{
+                title: '🌟 Pyare Bachon... 🌟',
+                body: 'Jab se ye safar shuru hua tha,<br>mujhe andaza bhi nahi tha ke<br>ye <span class="highlight">Batch 1</span> itna khaas ban jayega.<br>Har ek din, har ek class,<br>aap sab ne kuch na kuch sikhaya bhi<br>aur dil me jagah bhi banayi.',
+                footer: '— Aap ka Computer Instructor',
+                bgClass: 'warm-bg'
+            }, {
+                title: '💻 Computer Lab Ki Yaadein...',
+                body: 'Yaad hai wo pehla din?<br>Kuch chehron pe excitement thi,<br>kuch pe nervousness.<br>Lekin dheere dheere sab ne<br>keyboard aur mouse pe<br>wo <span class="rose-text">jaadu</span> kar dikhaya<br>jo shayad tumhe khud bhi<br>nahi pata tha ke tum kar sakte ho.',
+                footer: '✨ Har ek student ek star hai ✨',
+                bgClass: 'warm-bg'
+            }, {
+                title: '🤲 Principal Mohsin Ali Sahab...',
+                body: 'Is safar me ek insaan ka<br>bohot bara <span class="principal-name">kirdar</span> raha.<br><span class="principal-name">Principal Mohsin Ali</span> Sahab<br>ne hamesha aap sab ke liye<br>dua aur support ka darwaza khula rakha.<br>Unki mehnat aur vision ne<br>is <span class="highlight">Batch 1</span> ko mumkin banaya.<br>Dil se shukriya unka!',
+                footer: '🙏 Aek mentor, aek rehnuma 🙏',
+                bgClass: 'golden-bg'
+            }, {
+                title: '🌙 Wo Chhoti Chhoti Khushiyan...',
+                body: 'Kabhi kisi ne assignment jaldi submit ki,<br>to kabhi kisi ne der raat tak practice ki.<br>Kabhi ek <span class="rose-text">chai</span> ke bahane class me<br>hansi mazak hua,<br>to kabhi serious debugging ke lamhe.<br>Ye sab mil kar ek <span class="highlight">khoobsurat yaad</span> ban gaye<br>jo kabhi dhundhla nahi honge.',
+                footer: '☕ Har lamha anmol ☕',
+                bgClass: 'rose-bg'
+            }, {
+                title: '🎯 Tumhari Mehnat...',
+                body: 'Maine dekha hai tumhe<br>subah jaldi aate hue,<br>practice karte hue,<br>errors face karte hue,<br>aur phir <span class="highlight">jeet</span> ka wo lamha<br>jab code run hota tha!<br>Wo smile... wo confidence...<br>wohi mera asli <span class="rose-text">inaam</span> hai.',
+                footer: '🏆 Winners in the making 🏆',
+                bgClass: 'warm-bg'
+            }, {
+                title: '💔 Ab Judai Ka Lamha...',
+                body: 'Kehte hain ke <span class="rose-text">achhe waqt</span> ka<br>pata tab chalta hai<br>jab wo guzarne lage.<br>Aaj jab tumhara ye safar<br>ek mukammal mod par hai,<br>dil me ek <span class="highlight">ajab sa khala</span> hai.<br>Khushi bhi hai,<br>aur aankhon me nami bhi...',
+                footer: '🥺 Har ending ek nayi shuruaat hai 🥺',
+                bgClass: 'rose-bg'
+            }, {
+                title: '🌠 Tum Sab Ke Naam...',
+                body: 'Har ek student —<br>jo class me aaya,<br>jo seekha, jo hasa, jo roya,<br>jo kabhi kabhi late aaya,<br>jo hamesha sawaal karta tha,<br>jo chup chaap sunta tha...<br><span class="highlight">Tum SAB</span> ek family ka hissa ho.<br>Mere liye tum sirf students nahi,<br><span class="rose-text">meri pehchaan</span> ka hissa ho.',
+                footer: '💝 Batch 1 — Forever in my heart 💝',
+                bgClass: 'warm-bg'
+            }, {
+                title: '🕊️ Dua aur Umeed...',
+                body: 'Allah kare tumhari zindagi me<br>itni <span class="highlight">kamyabi</span> ho<br>ke tumhe khud pe naaz aaye.<br>Jo bhi seekha hai yahan,<br>wo tumhari zindagi ke<br>har software aur hardware se pare<br>kaam aaye.<br><span class="rose-text">Achhe insaan bano,<br>achha code likho,<br>aur achhi zindagi jiyo.</span>',
+                footer: '🤲 Allah Hafiz, mere pyare bachon 🤲',
+                bgClass: 'golden-bg'
+            }, {
+                title: '🌈 Aakhri Lafz...',
+                body: 'Ye <span class="highlight">Digital Gift</span><br>meri taraf se ek chhota sa tohfa hai.<br>Jab bhi dil udaas ho,<br>ya koi mushkil lage,<br>yaad rakhna —<br><span class="rose-text">aap ka Instructor</span><br>hamesha aapki khushi aur kamyabi<br>ki dua karta rahega.<br>Meri yaadon ka ek hissa<br>hamesha tumhare saath hai...',
+                footer: '💫 Tumhari muskurahat meri asli daulat hai 💫',
+                bgClass: 'rose-bg'
+            }, {
+                title: '🎓 Alvida, Mere Pyare Students... 🎓',
+                body: '<span class="highlight" style="font-size:1.4rem;">Batch 1 — You made history.</span><br><br>Jahan bhi jao,<br>jo bhi bano,<br>apne aap par yakeen rakhna.<br>Duniya ke har computer me<br>tumhari <span class="rose-text">chhaap</span> hogi.<br><br><span class="principal-name" style="font-size:1.3rem;">✨ Shukriya ✨</span><br><span style="color:#f5d5b0;">Principal Mohsin Ali Sahab<br>aur aapke Instructor ki taraf se<br>dher sara pyar aur dua...</span><br><br><span class="highlight" style="font-size:1.5rem;">💖 Allah Hafiz 💖</span>',
+                footer: '🌙 Phir milenge, inshaAllah 🌙',
+                bgClass: 'golden-bg'
+            }];
+
+            // ============ PARTICLES GENERATOR ============
+            function createParticle(x, y) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                const colors = ['#f0c27a', '#ffd700', '#e8a0bf', '#ffb3c6', '#fff8dc', '#ffcc80', '#ffab91',
+                '#ffe0b2'];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = (x || Math.random() * 100) + '%';
+                particle.style.top = (y || 100 + Math.random() * 20) + '%';
+                particle.style.animationDuration = (Math.random() * 8 + 5) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particlesContainer.appendChild(particle);
+
+                // Remove after animation
+                const duration = parseFloat(particle.style.animationDuration) + parseFloat(particle.style
+                    .animationDelay);
+                setTimeout(() => {
+                    if (particle.parentNode) particle.remove();
+                }, duration * 1000 + 500);
+            }
+
+            function startParticles() {
+                if (particlesActive) return;
+                particlesActive = true;
+                // Continuous particle generation
+                setInterval(() => {
+                    if (particlesContainer.children.length < 60) {
+                        createParticle(Math.random() * 100, 105);
+                        createParticle(Math.random() * 100, 105);
+                    }
+                }, 400);
+                // Initial burst
+                for (let i = 0; i < 35; i++) {
+                    setTimeout(() => createParticle(Math.random() * 100, 100 + Math.random() * 10), i * 60);
+                }
+            }
+
+            // ============ SPARKLE BURST ============
+            function createSparkle(x, y) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.textContent = ['✨', '💫', '⭐', '💖', '🌟', '💝', '🎀', '💎'][Math.floor(Math.random() * 8)];
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1300);
+            }
+
+            function burstSparkles(x, y, count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const ox = x + (Math.random() - 0.5) * 200;
+                        const oy = y + (Math.random() - 0.5) * 200;
+                        createSparkle(ox, oy);
+                    }, i * 30);
+                }
+            }
+
+            // ============ FLOATING HEARTS ============
+            function floatHeart(x, y) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.textContent = ['💖', '💝', '💗', '❤️', '💕', '🫶'][Math.floor(Math.random() * 6)];
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4200);
+            }
+
+            function burstHearts(x, y, count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const ox = x + (Math.random() - 0.5) * 160;
+                        const oy = y + (Math.random() - 0.5) * 80;
+                        floatHeart(ox, oy);
+                    }, i * 70);
+                }
+            }
+
+            // ============ SHOW MESSAGE ============
+            function showMessage(index) {
+                if (index >= messages.length) {
+                    // All messages shown - restart loop or show final
+                    messageCard.classList.remove('visible');
+                    setTimeout(() => {
+                        msgTitle.innerHTML = '🔄 Phir Se Dekhein? 🔄';
+                        msgBody.innerHTML =
+                            '<span class="highlight">Aapke Instructor ki taraf se<br>ye tohfa hamesha aapke saath hai.</span><br><br><span class="rose-text">Jab chahein dobara khol kar dekh lein...</span><br><br>✨ Click karein ✨';
+                        msgFooter.textContent = '💝 Hamesha yaad rakhunga 💝';
+                        msgDots.style.display = 'flex';
+                        messageCard.classList.add('visible');
+                        body.className = 'warm-bg';
+                    }, 400);
+                    // Reset but keep at end
+                    clickStage = 2;
+                    messageIndex = 0;
+                    return;
+                }
+
+                const msg = messages[index];
+                messageCard.classList.remove('visible');
+
+                setTimeout(() => {
+                    msgTitle.innerHTML = msg.title;
+                    msgBody.innerHTML = msg.body;
+                    msgFooter.textContent = msg.footer;
+                    msgDots.style.display = 'flex';
+                    if (msg.bgClass) body.className = msg.bgClass;
+                    messageCard.classList.add('visible');
+
+                    // Get card position for effects
+                    const rect = messageCard.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    burstSparkles(cx, cy, 15);
+                    if (index >= 4) burstHearts(cx, cy - 50, 8);
+                }, 350);
+            }
+
+            // ============ CLICK HANDLER ============
+            function handleClick(e) {
+                // Start music on first interaction
+                if (!musicStarted) {
+                    if (MP3_LINK && MP3_LINK.trim() !== '') {
+                        bgMusic.play().then(() => {
+                            musicStarted = true;
+                            audioStatus.textContent = 'Playing... 🎶';
+                            audioHint.style.borderColor = 'rgba(100,255,180,0.7)';
+                        }).catch(() => {
+                            audioStatus.textContent = 'Tap to play 🎵';
+                        });
+                    } else {
+                        audioStatus.textContent = 'No song linked 🎵';
+                        musicStarted = true;
+                    }
+                }
+
+                const clickX = e.clientX;
+                const clickY = e.clientY;
+
+                if (clickStage === 0) {
+                    // First click - shake box then open lid
+                    clickStage = 1;
+                    giftWrapper.classList.add('opening');
+                    instructionText.textContent = '🎀 Khul raha hai... 🎀';
+                    burstSparkles(clickX, clickY, 10);
+
+                    setTimeout(() => {
+                        giftWrapper.classList.remove('opening');
+                        giftLid.classList.add('lid-open');
+                        ribbonVert.classList.add('ribbon-glow');
+                        instructionText.textContent = '✨ Wow! Dekho andar kya hai... ✨';
+                        burstSparkles(clickX, clickY, 25);
+                        burstHearts(clickX, clickY, 12);
+                        startParticles();
+
+                        // After lid opens, prepare for message
+                        setTimeout(() => {
+                            instructionText.classList.add('fade-out');
+                            giftWrapper.classList.add('open-done');
+                            body.classList.add('warm-bg');
+
+                            setTimeout(() => {
+                                giftWrapper.style.display = 'none';
+                                instructionText.style.display = 'none';
+                                clickStage = 2;
+                                messageIndex = 0;
+                                showMessage(0);
+                            }, 800);
+                        }, 1200);
+                    }, 2000);
+
+                } else if (clickStage === 2) {
+                    // Show next message
+                    messageIndex++;
+                    showMessage(messageIndex);
+                    burstSparkles(clickX, clickY, 8);
+                    if (messageIndex >= 4) burstHearts(clickX, clickY, 6);
+                }
+            }
+
+            // ============ AUDIO HINT CLICK ============
+            audioHint.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (!musicStarted && MP3_LINK && MP3_LINK.trim() !== '') {
+                    bgMusic.play().then(() => {
+                        musicStarted = true;
+                        audioStatus.textContent = 'Playing... 🎶';
+                        audioHint.style.borderColor = 'rgba(100,255,180,0.7)';
+                    }).catch(() => {
+                        audioStatus.textContent = 'Tap to play 🎵';
+                    });
+                } else if (musicStarted && bgMusic.paused && MP3_LINK && MP3_LINK.trim() !== '') {
+                    bgMusic.play();
+                    audioStatus.textContent = 'Playing... 🎶';
+                } else if (musicStarted && !bgMusic.paused) {
+                    bgMusic.pause();
+                    audioStatus.textContent = 'Paused ⏸️';
+                }
+            });
+
+            // ============ GLOBAL CLICK ============
+            document.addEventListener('click', handleClick);
+
+            // ============ INITIAL PARTICLES (subtle) ============
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createParticle(Math.random() * 100, 100 + Math.random() * 15), i * 200);
+            }
+
+            // ============ INITIAL SETUP ============
+            messageCard.classList.remove('visible');
+            msgDots.style.display = 'none';
+            if (!MP3_LINK || MP3_LINK.trim() === '') {
+                audioStatus.textContent = '🔇 No Link';
+            }
+
+            console.log('🎁 Digital Farewell Gift Ready!');
+            console.log('👨‍🏫 Computer Instructor — Batch 1');
+            console.log('🙏 Principal Mohsin Ali Sahab ka shukriya');
+            console.log('💝 Click the gift box to begin...');
+            console.log('⚠️ MP3 link set karna na bhoolein!');
+        })();
+    </script>
+</body>
+  </html>
